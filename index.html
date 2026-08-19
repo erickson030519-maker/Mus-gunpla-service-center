@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GunplaCraft Order Portal - Kuching Mecha Assembly Service</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            mecha: {
+              bg: '#0B0F17',
+              card: '#151C28',
+              border: '#232E42',
+              cyan: '#00F0FF',
+              orange: '#FF5500',
+              yellow: '#FFB800',
+              accent: '#3B82F6'
+            }
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Rajdhani', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0F17; }
+    ::-webkit-scrollbar-thumb { background: #232E42; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00F0FF; }
+    .glow-cyan { box-shadow: 0 0 15px rgba(0, 240, 255, 0.25); }
+    .glow-orange { box-shadow: 0 0 15px rgba(255, 85, 0, 0.25); }
+    .mecha-grid-pattern {
+      background-image: radial-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0F17] text-slate-100 font-sans antialiased min-h-screen selection:bg-cyan-500 selection:text-black mecha-grid-pattern pb-20 md:pb-10">
+
+  <div class="max-w-5xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+    
+    <!-- Header Bar -->
+    <header class="border-b border-mecha-border pb-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-black font-black text-2xl tracking-tighter border border-cyan-300">
+          <i class="fa-solid fa-robot"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-2xl md:text-3xl font-display font-bold tracking-wide text-white">
+              GUNPLA<span class="text-mecha-cyan">CRAFT</span>
+            </h1>
+            <span class="bg-mecha-cyan/10 text-mecha-cyan border border-mecha-cyan/30 text-xs px-2 py-0.5 rounded-full font-mono uppercase font-semibold">
+              Kuching, MY
+            </span>
+          </div>
+          <p class="text-xs md:text-sm text-slate-400">
+            Precision Gunpla Assembly & Model Commission Service
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-xs font-mono">
+        <div class="bg-mecha-card border border-mecha-border px-3 py-2 rounded-lg flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-300">Queue: <strong class="text-white">Open</strong></span>
+        </div>
+        <div class="bg-mecha-card border border-mecha-border px-3 py-2 rounded-lg flex items-center gap-2">
+          <i class="fa-solid fa-truck-fast text-mecha-cyan"></i>
+          <span class="text-slate-300">Mail-In & Local Drop</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex space-x-2 border-b border-mecha-border mb-8 overflow-x-auto pb-1">
+      <button id="nav-calculator" onclick="switchTab('calculator')" class="px-4 py-2.5 rounded-t-lg font-display font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap bg-mecha-card border-t-2 border-mecha-cyan text-mecha-cyan shadow-sm">
+        <i class="fa-solid fa-calculator"></i> Build Cost Estimator
+      </button>
+      <button id="nav-gallery" onclick="switchTab('gallery')" class="px-4 py-2.5 rounded-t-lg font-display font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-mecha-card/50">
+        <i class="fa-solid fa-images"></i> Completed Work Showcase
+      </button>
+      <button id="nav-faq" onclick="switchTab('faq')" class="px-4 py-2.5 rounded-t-lg font-display font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-mecha-card/50">
+        <i class="fa-solid fa-circle-question"></i> Shipping & FAQ
+      </button>
+    </nav>
+
+    <!-- TAB 1: CALCULATOR -->
+    <div id="tab-calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Column: Form (7 Cols) -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- 1. Grade Selection -->
+        <div class="bg-mecha-card border border-mecha-border rounded-xl p-5 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <label class="text-sm font-display font-bold uppercase tracking-wider text-mecha-cyan flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-mecha-cyan/20 text-mecha-cyan text-xs flex items-center justify-center font-mono">1</span>
+              Select Gunpla Grade
+            </label>
+            <span class="text-xs text-slate-400 font-mono">Required</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" id="btn-grade-HG" onclick="selectGrade('HG')" class="p-3.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center relative overflow-hidden bg-mecha-cyan/10 border-mecha-cyan text-white glow-cyan">
+              <span class="text-xl font-display font-bold text-mecha-cyan">HG</span>
+              <span class="text-[10px] uppercase tracking-wider mt-1 opacity-80">1/144</span>
+            </button>
+            <button type="button" id="btn-grade-RG" onclick="selectGrade('RG')" class="p-3.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center relative overflow-hidden bg-mecha-bg/60 border-mecha-border text-slate-400 hover:border-slate-500 hover:text-slate-200">
+              <span class="text-xl font-display font-bold">RG</span>
+              <span class="text-[10px] uppercase tracking-wider mt-1 opacity-80">1/144 Pro</span>
+            </button>
+            <button type="button" id="btn-grade-MG" onclick="selectGrade('MG')" class="p-3.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center relative overflow-hidden bg-mecha-bg/60 border-mecha-border text-slate-400 hover:border-slate-500 hover:text-slate-200">
+              <span class="text-xl font-display font-bold">MG</span>
+              <span class="text-[10px] uppercase tracking-wider mt-1 opacity-80">1/100</span>
+            </button>
+          </div>
+
+          <p id="grade-description" class="mt-3 text-xs text-slate-400 bg-mecha-bg/80 p-2.5 rounded-lg border border-mecha-border/50">
+            <i class="fa-solid fa-info-circle text-mecha-cyan mr-1.5"></i>
+            Standard 1/144 entry & mid-tier kits with quick precision assembly.
+          </p>
+        </div>
+
+        <!-- 2. Complexity Tier -->
+        <div class="bg-mecha-card border border-mecha-border rounded-xl p-5 shadow-lg">
+          <div class="flex items-center justify-between mb-4">
+            <label class="text-sm font-display font-bold uppercase tracking-wider text-mecha-cyan flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-mecha-cyan/20 text-mecha-cyan text-xs flex items-center justify-center font-mono">2</span>
+              Kit Complexity Tier
+            </label>
+            <span class="text-xs text-slate-400 font-mono">Runner Count</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" id="btn-tier-Standard" onclick="selectComplexity('Standard')" class="p-4 rounded-xl border text-left transition-all relative bg-mecha-cyan/10 border-mecha-cyan text-white">
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="font-display font-bold text-slate-100">Standard Tier</div>
+                  <p class="text-xs text-slate-400 mt-1">Normal box size & standard runner count (Up to 12-15 runners)</p>
+                </div>
+                <span id="price-tag-standard" class="text-xs font-mono font-bold text-mecha-cyan bg-mecha-cyan/20 px-2 py-1 rounded">
+                  RM 30
+                </span>
+              </div>
+            </button>
+
+            <button type="button" id="btn-tier-Huge" onclick="selectComplexity('Huge')" class="p-4 rounded-xl border text-left transition-all relative bg-mecha-bg/60 border-mecha-border text-slate-400 hover:border-slate-500">
+              <div class="flex justify-between items-start">
+                <div>
+                  <div class="font-display font-bold text-slate-100 flex items-center gap-1.5">
+                    Huge / High Runner <i class="fa-solid fa-fire text-mecha-orange text-xs"></i>
+                  </div>
+                  <p class="text-xs text-slate-400 mt-1">Large box (e.g., Sazabi, Kshatriya, Deep Striker, 16+ runners)</p>
+                </div>
+                <span id="price-tag-huge" class="text-xs font-mono font-bold text-mecha-orange bg-mecha-orange/20 px-2 py-1 rounded">
+                  RM 50
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Add-ons -->
+        <div class="bg-mecha-card border border-mecha-border rounded-xl p-5 shadow-lg">
+          <label class="text-sm font-display font-bold uppercase tracking-wider text-mecha-cyan flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded bg-mecha-cyan/20 text-mecha-cyan text-xs flex items-center justify-center font-mono">3</span>
+            Optional Finishing Add-ons
+          </label>
+
+          <div class="space-y-2.5">
+            <label class="flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all bg-mecha-bg/40 border-mecha-border text-slate-400 hover:bg-mecha-bg/80">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" id="addon-panelLine" onchange="calculateTotal()" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-mecha-cyan focus:ring-mecha-cyan">
+                <span class="text-sm font-medium">Panel Lining (Gundam Marker / Tamiya Accent)</span>
+              </div>
+              <span class="text-xs font-mono text-mecha-cyan font-semibold">+RM 15</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all bg-mecha-bg/40 border-mecha-border text-slate-400 hover:bg-mecha-bg/80">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" id="addon-topcoat" onchange="calculateTotal()" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-mecha-cyan focus:ring-mecha-cyan">
+                <span class="text-sm font-medium">Topcoat Finish (Matte or Gloss Spray Guard)</span>
+              </div>
+              <span class="text-xs font-mono text-mecha-cyan font-semibold">+RM 25</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all bg-mecha-bg/40 border-mecha-border text-slate-400 hover:bg-mecha-bg/80">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" id="addon-decals" onchange="calculateTotal()" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-mecha-cyan focus:ring-mecha-cyan">
+                <span class="text-sm font-medium">Water Decal / Sticker Precision Application</span>
+              </div>
+              <span class="text-xs font-mono text-mecha-cyan font-semibold">+RM 20</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all bg-mecha-bg/40 border-mecha-border text-slate-400 hover:bg-mecha-bg/80">
+              <div class="flex items-center space-x-3">
+                <input type="checkbox" id="addon-nubPolish" onchange="calculateTotal()" class="w-4 h-4 rounded border-slate-600 bg-slate-800 text-mecha-cyan focus:ring-mecha-cyan">
+                <span class="text-sm font-medium">Double Cut & Glass File Nub Smoothing</span>
+              </div>
+              <span class="text-xs font-mono text-mecha-cyan font-semibold">+RM 15</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. Model Info Inputs -->
+        <div class="bg-mecha-card border border-mecha-border rounded-xl p-5 shadow-lg space-y-4">
+          <label class="text-sm font-display font-bold uppercase tracking-wider text-mecha-cyan flex items-center gap-2">
+            <span class="w-6 h-6 rounded bg-mecha-cyan/20 text-mecha-cyan text-xs flex items-center justify-center font-mono">4</span>
+            Kit Information & Handover
+          </label>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1">Gunpla Model Name (Optional)</label>
+            <input type="text" id="input-model-name" placeholder="e.g. HG Aerial, RG Hi-Nu, MG Freedom 2.0" class="w-full bg-mecha-bg border border-mecha-border rounded-lg px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-mecha-cyan placeholder:text-slate-600">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1">Handover Method</label>
+              <select id="select-delivery" class="w-full bg-mecha-bg border border-mecha-border rounded-lg px-3 py-2.5 text-xs text-slate-100 focus:outline-none focus:border-mecha-cyan">
+                <option value="Courier Mail-In (PosLaju / J&T)">Courier Mail-In (PosLaju / J&T)</option>
+                <option value="Self Drop-Off (Kuching Area)">Self Drop-Off (Kuching Area)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono text-slate-300 mb-1">Notes / Instructions</label>
+              <input type="text" id="input-notes" placeholder="e.g. Keep clear effect parts in box" class="w-full bg-mecha-bg border border-mecha-border rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-mecha-cyan placeholder:text-slate-600">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Order Summary (5 Cols) -->
+      <div class="lg:col-span-5 space-y-6">
+        
+        <div class="bg-mecha-card border-2 border-mecha-cyan/40 rounded-xl p-6 shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between pb-4 border-b border-mecha-border">
+            <span class="text-xs font-mono uppercase tracking-widest text-slate-400">Estimated Total</span>
+            <span class="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/80 px-2 py-0.5 rounded">
+              <i class="fa-solid fa-shield-halved mr-1"></i> Quality Guaranteed
+            </span>
+          </div>
+
+          <div class="my-6 text-center">
+            <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Estimated Assembly Fee</div>
+            <div class="text-5xl font-display font-black text-white tracking-tight flex items-center justify-center gap-1">
+              <span class="text-mecha-cyan text-2xl font-mono">RM</span>
+              <span id="display-total-price" class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-mecha-cyan">30</span>
+            </div>
+            <p id="display-breakdown-text" class="text-[11px] text-slate-400 mt-2 font-mono">Base (HG Standard): RM 30</p>
+          </div>
+
+          <div class="bg-mecha-bg/90 border border-mecha-border rounded-lg p-3.5 mb-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-mecha-orange/20 text-mecha-orange flex items-center justify-center text-sm">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <div class="text-xs font-mono text-slate-400">Estimated Turnaround</div>
+                <div id="display-timeframe" class="text-sm font-display font-bold text-white">1 - 4 days</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-mono text-mecha-cyan bg-mecha-cyan/10 border border-mecha-cyan/30 px-2 py-1 rounded">Fast Turnaround</span>
+          </div>
+
+          <div class="bg-blue-950/30 border border-blue-800/40 p-3 rounded-lg text-xs text-blue-200 mb-6 flex items-start space-x-2">
+            <i class="fa-solid fa-circle-info text-mecha-cyan mt-0.5"></i>
+            <span>If your model kit finishes early, we will inform you immediately via WhatsApp with photos!</span>
+          </div>
+
+          <button onclick="sendToWhatsApp()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-base py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center space-x-2 border border-emerald-300 active:scale-[0.98]">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Order via WhatsApp Now</span>
+          </button>
+
+          <button onclick="openPreviewModal()" class="w-full mt-2.5 bg-transparent hover:bg-mecha-bg/60 text-slate-400 hover:text-slate-200 font-mono text-xs py-2 px-3 rounded-lg border border-mecha-border transition-colors flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-eye"></i>
+            <span>Preview WhatsApp Order Text</span>
+          </button>
+        </div>
+
+        <!-- Address Card -->
+        <div class="bg-mecha-card border border-mecha-border rounded-xl p-5 shadow-lg relative">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-display font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-mecha-orange"></i> Delivery / Mail-In Destination
+            </h3>
+            <span class="text-[10px] font-mono bg-mecha-orange/20 text-mecha-orange px-2 py-0.5 rounded border border-mecha-orange/30">Kuching, Sarawak</span>
+          </div>
+
+          <p class="text-xs text-slate-400 mb-3">Please send or self drop-off all Gunpla kits strictly to our official Kuching studio address below:</p>
+
+          <div class="bg-mecha-bg border border-mecha-border rounded-lg p-3 text-xs font-mono text-slate-200 mb-3 select-all leading-relaxed">
+            NO 300 LORONG 5B4 TAMAN DESA WIRA JALAN BATU KAWAH 93250 KUCHING SARAWAK
+          </div>
+
+          <button id="btn-copy-address" onclick="copyAddress()" class="w-full py-2.5 px-3 rounded-lg font-mono text-xs font-semibold transition-all flex items-center justify-center space-x-2 border bg-mecha-border/60 text-slate-200 border-mecha-border">
+            <i class="fa-regular fa-copy text-mecha-cyan"></i>
+            <span id="copy-text">Copy Full Address</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TAB 2: GALLERY -->
+    <div id="tab-gallery" class="hidden space-y-6">
+      <div class="bg-mecha-card border border-mecha-border rounded-xl p-6">
+        <h2 class="text-xl font-display font-bold text-white mb-1">Sample Built Showcase</h2>
+        <p class="text-xs text-slate-400 mb-6">Examples of precision runner assembly, nub cleanup, panel lining, and matte finishes done for clients.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-mecha-bg border border-mecha-border rounded-xl overflow-hidden hover:border-mecha-cyan/50 transition-all group">
+            <div class="h-48 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=600&auto=format&fit=crop&q=80" alt="HG Aerial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80 group-hover:opacity-100">
+              <span class="absolute top-2 left-2 bg-black/80 backdrop-blur text-mecha-cyan text-[10px] font-mono px-2 py-1 rounded border border-mecha-cyan/30">HG</span>
+              <span class="absolute bottom-2 right-2 bg-mecha-orange text-black font-bold text-[10px] font-mono px-2 py-0.5 rounded">Clean Cut & Panel Line</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display font-bold text-slate-100 text-base">HG Aerial Rebuild</h3>
+              <p class="text-xs text-slate-400 mt-1">Precision nub cleanup, blue panel lining, clear bit staves alignment.</p>
+            </div>
+          </div>
+
+          <div class="bg-mecha-bg border border-mecha-border rounded-xl overflow-hidden hover:border-mecha-cyan/50 transition-all group">
+            <div class="h-48 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1563089145-599997674d42?w=600&auto=format&fit=crop&q=80" alt="RG Sazabi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80 group-hover:opacity-100">
+              <span class="absolute top-2 left-2 bg-black/80 backdrop-blur text-mecha-cyan text-[10px] font-mono px-2 py-1 rounded border border-mecha-cyan/30">RG</span>
+              <span class="absolute bottom-2 right-2 bg-mecha-orange text-black font-bold text-[10px] font-mono px-2 py-0.5 rounded">High Runner Count</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display font-bold text-slate-100 text-base">RG Sazabi Clear Finish</h3>
+              <p class="text-xs text-slate-400 mt-1">Complex 1/144 build, internal frame detailing, full decal set.</p>
+            </div>
+          </div>
+
+          <div class="bg-mecha-bg border border-mecha-border rounded-xl overflow-hidden hover:border-mecha-cyan/50 transition-all group">
+            <div class="h-48 overflow-hidden relative bg-slate-900">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80" alt="MG Freedom 2.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-80 group-hover:opacity-100">
+              <span class="absolute top-2 left-2 bg-black/80 backdrop-blur text-mecha-cyan text-[10px] font-mono px-2 py-1 rounded border border-mecha-cyan/30">MG</span>
+              <span class="absolute bottom-2 right-2 bg-mecha-orange text-black font-bold text-[10px] font-mono px-2 py-0.5 rounded">Matte Topcoat</span>
+            </div>
+            <div class="p-4">
+              <h3 class="font-display font-bold text-slate-100 text-base">MG Freedom Gundam 2.0</h3>
+              <p class="text-xs text-slate-400 mt-1">Full master grade assembly, wing gimmick tuning, matte topcoat finish.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FAQ -->
+    <div id="tab-faq" class="hidden space-y-6">
+      <div class="bg-mecha-card border border-mecha-border rounded-xl p-6">
+        <h2 class="text-xl font-display font-bold text-white mb-2">Shipping & Drop-Off Guidelines</h2>
+        <p class="text-xs text-slate-400 mb-6">Important details regarding kit delivery to our Kuching station.</p>
+
+        <div class="space-y-4 text-xs text-slate-300">
+          <div class="bg-mecha-bg p-4 rounded-xl border border-mecha-border">
+            <h3 class="font-display font-bold text-mecha-cyan text-sm mb-1">
+              <i class="fa-solid fa-box mr-2"></i> How to Pack Your Kit safely
+            </h3>
+            <p class="leading-relaxed text-slate-400">Ensure all runner plastic bags are intact or un-opened if brand new. If sending an opened kit, ensure all parts are organized in ziplock bags so no small pieces are lost in transit.</p>
+          </div>
+
+          <div class="bg-mecha-bg p-4 rounded-xl border border-mecha-border">
+            <h3 class="font-display font-bold text-mecha-cyan text-sm mb-1">
+              <i class="fa-solid fa-truck-ramp-box mr-2"></i> Mail-In Couriers Accepted
+            </h3>
+            <p class="leading-relaxed text-slate-400">We accept PosLaju, J&T Express, Flash Express, NinjaVan, and DHL Parcel. Once shipped, please share the tracking number via WhatsApp so we can monitor arrival.</p>
+          </div>
+
+          <div class="bg-mecha-bg p-4 rounded-xl border border-mecha-border">
+            <h3 class="font-display font-bold text-mecha-cyan text-sm mb-1">
+              <i class="fa-solid fa-handshake mr-2"></i> Local Kuching Drop-Off
+            </h3>
+            <p class="leading-relaxed text-slate-400">Local collectors in Kuching can arrange self drop-off directly at Lorong 5B4 Taman Desa Wira, Jalan Batu Kawah. Please confirm drop-off time via WhatsApp before heading over.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div class="bg-mecha-card border border-mecha-cyan/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+        <button onclick="closePreviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h3 class="text-lg font-display font-bold text-white mb-2 flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp Message Preview
+        </h3>
+        <p class="text-xs text-slate-400 mb-4">This exact formatted text will be pre-filled in your WhatsApp client:</p>
+
+        <div id="preview-text-container" class="bg-emerald-950/20 border border-emerald-800/40 rounded-xl p-4 font-mono text-xs text-emerald-100 whitespace-pre-wrap max-h-64 overflow-y-auto leading-relaxed mb-5"></div>
+
+        <div class="flex gap-3">
+          <button onclick="closePreviewModal()" class="flex-1 bg-mecha-bg hover:bg-slate-800 text-slate-300 font-mono text-xs py-2.5 rounded-xl border border-mecha-border">
+            Back to Edit
+          </button>
+          <button onclick="sendToWhatsApp()" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display font-bold text-xs py-2.5 rounded-xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> Send to WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Mobile Floating Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-mecha-card/95 backdrop-blur-md border-t border-mecha-border p-3 lg:hidden z-40 flex items-center justify-between">
+      <div>
+        <div class="text-[10px] font-mono text-slate-400 uppercase">Total Quote</div>
+        <div id="mobile-display-price" class="text-xl font-display font-bold text-mecha-cyan">RM 30</div>
+      </div>
+      <button onclick="sendToWhatsApp()" class="bg-emerald-500 text-slate-950 font-display font-bold text-xs px-5 py-2.5 rounded-lg shadow-md flex items-center gap-1.5">
+        <i class="fa-brands fa-whatsapp text-base"></i>
+        <span>Order via WhatsApp</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-mecha-border/60 text-center text-xs text-slate-500 font-mono">
+      <p>© 2026 GunplaCraft Kuching. All Rights Reserved.</p>
+      <p class="mt-1 text-[11px] text-slate-600">Not affiliated with Bandai Namco. Gundam and Gunpla are registered trademarks of Bandai Spirits.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const WHATSAPP_PHONE = "60142874286";
+    const DESTINATION_ADDRESS = "NO 300 LORONG 5B4 TAMAN DESA WIRA JALAN BATU KAWAH 93250 KUCHING SARAWAK";
+
+    const GRADE_RULES = {
+      HG: { name: "High Grade (HG 1/144)", baseStandard: 30, baseHuge: 50, timeframe: "1 - 4 days", description: "Standard 1/144 entry & mid-tier kits with quick precision assembly." },
+      RG: { name: "Real Grade (RG 1/144)", baseStandard: 40, baseHuge: 70, timeframe: "1 - 6 days", description: "Intricate 1/144 scale with inner frames, fine runner parts, and detailed articulation." },
+      MG: { name: "Master Grade (MG 1/100)", baseStandard: 60, baseHuge: 100, timeframe: "1 - 8 days", description: "1/100 scale full inner frame mechanics, cockpit details, and larger armor plates." }
+    };
+
+    const ADDONS_CONFIG = [
+      { id: "panelLine", name: "Panel Lining", price: 15 },
+      { id: "topcoat", name: "Topcoat Finish", price: 25 },
+      { id: "decals", name: "Water Decal / Sticker", price: 20 },
+      { id: "nubPolish", name: "Double Cut & Glass File", price: 15 }
+    ];
+
+    let currentGrade = "HG";
+    let currentComplexity = "Standard";
+
+    function selectGrade(grade) {
+      currentGrade = grade;
+      ['HG', 'RG', 'MG'].forEach(g => {
+        const btn = document.getElementById(`btn-grade-${g}`);
+        if (g === grade) {
+          btn.className = "p-3.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center relative overflow-hidden bg-mecha-cyan/10 border-mecha-cyan text-white glow-cyan";
+          btn.querySelector('span').classList.add('text-mecha-cyan');
+        } else {
+          btn.className = "p-3.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center relative overflow-hidden bg-mecha-bg/60 border-mecha-border text-slate-400 hover:border-slate-500 hover:text-slate-200";
+          btn.querySelector('span').classList.remove('text-mecha-cyan');
+        }
+      });
+
+      const rule = GRADE_RULES[grade];
+      document.getElementById('grade-description').innerHTML = `<i class="fa-solid fa-info-circle text-mecha-cyan mr-1.5"></i> ${rule.description}`;
+      document.getElementById('price-tag-standard').innerText = `RM ${rule.baseStandard}`;
+      document.getElementById('price-tag-huge').innerText = `RM ${rule.baseHuge}`;
+
+      calculateTotal();
+    }
+
+    function selectComplexity(comp) {
+      currentComplexity = comp;
+      ['Standard', 'Huge'].forEach(c => {
+        const btn = document.getElementById(`btn-tier-${c}`);
+        if (c === comp) {
+          btn.className = c === 'Standard' 
+            ? "p-4 rounded-xl border text-left transition-all relative bg-mecha-cyan/10 border-mecha-cyan text-white"
+            : "p-4 rounded-xl border text-left transition-all relative bg-mecha-orange/10 border-mecha-orange text-white glow-orange";
+        } else {
+          btn.className = "p-4 rounded-xl border text-left transition-all relative bg-mecha-bg/60 border-mecha-border text-slate-400 hover:border-slate-500";
+        }
+      });
+
+      calculateTotal();
+    }
+
+    function calculateTotal() {
+      const rule = GRADE_RULES[currentGrade];
+      const basePrice = currentComplexity === "Standard" ? rule.baseStandard : rule.baseHuge;
+
+      let addonTotal = 0;
+      ADDONS_CONFIG.forEach(addon => {
+        if (document.getElementById(`addon-${addon.id}`).checked) {
+          addonTotal += addon.price;
+        }
+      });
+
+      const totalPrice = basePrice + addonTotal;
+
+      document.getElementById('display-total-price').innerText = totalPrice;
+      document.getElementById('mobile-display-price').innerText = `RM ${totalPrice}`;
+      document.getElementById('display-timeframe').innerText = rule.timeframe;
+      document.getElementById('display-breakdown-text').innerText = `Base (${currentGrade} ${currentComplexity}): RM ${basePrice}${addonTotal > 0 ? ` + Addons: RM ${addonTotal}` : ''}`;
+    }
+
+    function generateMessageText() {
+      const modelName = document.getElementById('input-model-name').value.trim() || 'Not Specified';
+      const deliveryType = document.getElementById('select-delivery').value;
+      const notes = document.getElementById('input-notes').value.trim();
+      const rule = GRADE_RULES[currentGrade];
+      const basePrice = currentComplexity === "Standard" ? rule.baseStandard : rule.baseHuge;
+
+      let activeAddons = [];
+      ADDONS_CONFIG.forEach(addon => {
+        if (document.getElementById(`addon-${addon.id}`).checked) {
+          activeAddons.push(addon.name);
+        }
+      });
+
+      let addonTotal = activeAddons.length > 0 ? activeAddons.reduce((sum, item) => sum + (ADDONS_CONFIG.find(a => a.name === item)?.price || 0), 0) : 0;
+      const totalPrice = basePrice + addonTotal;
+
+      return `Hi! I would like to order a Gunpla build service.
+
+📦 *ORDER DETAILS:*
+• Model Name: ${modelName}
+• Grade: ${rule.name}
+• Tier: ${currentComplexity === "Huge" ? "Huge / High Runner Count (>15 Runners)" : "Standard Runner Count"}
+• Add-On Services: ${activeAddons.length > 0 ? activeAddons.join(', ') : 'None'}
+• Method: ${deliveryType}
+
+💰 *ESTIMATED SUMMARY:*
+• Est. Price: RM ${totalPrice} (Base: RM ${basePrice}${addonTotal > 0 ? ` + Addons: RM ${addonTotal}` : ''})
+• Est. Timeframe: ${rule.timeframe}
+
+📍 *SHIPPING / DROP-OFF:*
+I will send/drop off my kit to your Kuching address:
+"${DESTINATION_ADDRESS}"${notes ? `\n\n📝 *Special Notes:* ${notes}` : ''}`;
+    }
+
+    function sendToWhatsApp() {
+      const text = generateMessageText();
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function openPreviewModal() {
+      document.getElementById('preview-text-container').innerText = generateMessageText();
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('preview-modal').classList.add('hidden');
+    }
+
+    function copyAddress() {
+      navigator.clipboard.writeText(DESTINATION_ADDRESS);
+      document.getElementById('copy-text').innerText = "Address Copied to Clipboard!";
+      setTimeout(() => {
+        document.getElementById('copy-text').innerText = "Copy Full Address";
+      }, 3000);
+    }
+
+    function switchTab(tab) {
+      ['calculator', 'gallery', 'faq'].forEach(t => {
+        const tabEl = document.getElementById(`tab-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (t === tab) {
+          tabEl.classList.remove('hidden');
+          navBtn.className = "px-4 py-2.5 rounded-t-lg font-display font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap bg-mecha-card border-t-2 border-mecha-cyan text-mecha-cyan shadow-sm";
+        } else {
+          tabEl.classList.add('hidden');
+          navBtn.className = "px-4 py-2.5 rounded-t-lg font-display font-semibold text-sm transition-all flex items-center gap-2 whitespace-nowrap text-slate-400 hover:text-slate-200 hover:bg-mecha-card/50";
+        }
+      });
+    }
+
+    // Initialize Page
+    window.onload = function() {
+      calculateTotal();
+    };
+  </script>
+</body>
+</html>
